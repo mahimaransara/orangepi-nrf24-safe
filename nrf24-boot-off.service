@@ -1,0 +1,11 @@
+# Example unit: power the NRF24 down and disarm it at every boot
+[Unit]
+Description=NRF24 power down + disarm at boot
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/nrf24_safe.py off --boot
+
+[Install]
+WantedBy=multi-user.target
